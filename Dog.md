@@ -1,3 +1,4 @@
+Put into background: nohup `your commands` &
 #TopHat  
 -r/--mate-inner-dist: the length of insert  
 --mate-std-dev: deviation of inserted  
