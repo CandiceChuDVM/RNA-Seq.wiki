@@ -161,15 +161,15 @@ press `esc` then type `:set nu` to display line numbers.
 
 >Add the keys (columns in the key file) across which the differential expression analysis has to performed. This is done by modifying line 46.    
 
-        factors = key[order(rownames(key)), c("type")]     
+        factors = key[order(rownames(key)), c("type","treatment")]     
 
 >Here, "type" and "treatment" are the columns used. Replace these with the relevant ones in your key file. Also change line 49 with the same columns.    
 
-        design = model.matrix(~type, data=factors)     
+        design = model.matrix(~type+treatment, data=factors)     
 
 >The factor for the pairwise analysis is specified in line 50. "treatment" in this line has to be replaced with the factor against which the differential expression analysis is performed.    
 
-        groups = factors$type  
+        groups = factors$treatment  
 
 >Run run-edger.R.    
 
