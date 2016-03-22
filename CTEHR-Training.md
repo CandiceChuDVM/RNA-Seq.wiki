@@ -120,13 +120,13 @@ Create a key file:
 
 candice-key.csv:
 
-     sample, type
-     DMSO1, control
-     DMSO2, control
-     DMSO3, control
-     TCDD1, treatment
-     TCDD2, treatment
-     TCDD3, treatment
+     "sample","type","treatment"
+     "DMSO1","control","DMSO"
+     "DMSO2","control","DMSO"
+     "DMSO3","control","DMSO"
+     "TCDD1","treatment","TCDD"
+     "TCDD2","treatment","TCDD"
+     "TCDD3","treatment","TCDD"
 
     $ main-scripts/summary.py lists/candice_list keys/candice-key.csv
 
@@ -174,4 +174,3 @@ press `esc` then type `:set nu` to display line numbers.
 >Run run-edger.R.    
 
       $ Rscript main-scripts/run_edger.R    
-
