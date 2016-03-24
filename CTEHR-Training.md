@@ -171,6 +171,7 @@ press `esc` then type `:set nu` to display line numbers.
 
         groups = factors$treatment  
 
+##20160323   
 >Run run-edger.R.    
 
       $ Rscript main-scripts/run_edger.R    
