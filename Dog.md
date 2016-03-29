@@ -56,17 +56,21 @@ zeus2_I18_GTCCGC_R1.fastq.gz
 zeus2_I18_GTCCGC_R2.fastq.gz   
 zeus3_I19_GTGAAA_R1.fastq.gz   
 zeus3_I19_GTGAAA_R2.fastq.gz   
-##To concerntrate fastq files   
-1. Run cat  one by one:  
+##To concatenate fastq files   
+1. Run cat one by one:  
     $ cat ./DLVR215123Nab-2/bigsby1_I23_GAGTGG_R1.fastq.gz ./DLVR215123Nab-3/bigsby1_I23_GAGTGG_R1.fastq.gz ./DLVR215123Nab-4/bigsby1_I23_GAGTGG_R1.fastq.gz > ./bigsby2_I25_ACTGAT_R2_combined.fastq.gz      
 Or  
 2. Use python script   
     $ python concat.py   
 ##Build the index   
-Obtain a genome fasta file and gff file   
+###Obtain a genome fasta file and gff file    
+fasta: `wget ftp://ftp.ncbi.nlm.nih.gov/genomes/all/GCF_000002285.3_CanFam3.1/GCF_000002285.3_CanFam3.1_genomic.fna.gz`
+gtt: `wget ftp://ftp.ncbi.nlm.nih.gov/genomes/all/GCF_000002285.3_CanFam3.1/GCF_000002285.3_CanFam3.1_genomic.gff.gz`
 Gunzip  
 Build Bowtie2 index of the genome   
-    $ bowtie2-build .fa bowtie2genome    
+    $ bowtie2-build    
+mkdir CanFam3.1   
+bowtie2-build CanFam3.1.fna CanFam3.1/CanFam3.1   
 (The bowtie2 index files are in .bt2 format)   
 ##TopHat   
     $ tophat -p 32 -G GCF_000002285.3_CanFam3.1_genomic.gff -o ../thout bowtie2index \ bigsby1_I23_GAGTGG_R1_combined.fastq.gz,\
