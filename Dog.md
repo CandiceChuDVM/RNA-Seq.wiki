@@ -1,12 +1,6 @@
-Put into background: nohup `your commands` &
-#TopHat  
--r/--mate-inner-dist: the length of insert  
---mate-std-dev: deviation of inserted  
--G/--GTF: annotation file (GTF/GFF3)  
---library-type: illumina is unstranded 
-
-##Download .tar files   
-##Unzip all .tar files `tar -xvf .tar`   
+Put into background: nohup `your commands` &   
+#Download .tar files   
+#Unzip all .tar files `tar -xvf .tar`   
 List of filenames:   
 bigsby1_I23_GAGTGG_R1.fastq.gz   
 bigsby1_I23_GAGTGG_R2.fastq.gz   
@@ -56,23 +50,30 @@ zeus2_I18_GTCCGC_R1.fastq.gz
 zeus2_I18_GTCCGC_R2.fastq.gz   
 zeus3_I19_GTGAAA_R1.fastq.gz   
 zeus3_I19_GTGAAA_R2.fastq.gz   
-##To concatenate fastq files   
+#To concatenate fastq files   
 1. Run cat one by one:  
     $ cat ./DLVR215123Nab-2/bigsby1_I23_GAGTGG_R1.fastq.gz ./DLVR215123Nab-3/bigsby1_I23_GAGTGG_R1.fastq.gz ./DLVR215123Nab-4/bigsby1_I23_GAGTGG_R1.fastq.gz > ./bigsby2_I25_ACTGAT_R2_combined.fastq.gz      
 Or  
 2. Use python script   
     $ python concat.py   
-##Build the index   
-###Obtain a genome fasta file and gff file    
+#Build the index   
+##Obtain a genome fasta file and gff file    
 fasta: `wget ftp://ftp.ncbi.nlm.nih.gov/genomes/all/GCF_000002285.3_CanFam3.1/GCF_000002285.3_CanFam3.1_genomic.fna.gz`
 gtt: `wget ftp://ftp.ncbi.nlm.nih.gov/genomes/all/GCF_000002285.3_CanFam3.1/GCF_000002285.3_CanFam3.1_genomic.gff.gz`
 Gunzip  
-Build Bowtie2 index of the genome   
+##Build HISAT2 index of the genome    
+hisat2­build [options]* <reference_in> CanFam3.1   
+##Build Bowtie2 index of the genome   
     $ bowtie2-build    
 mkdir CanFam3.1   
-bowtie2-build CanFam3.1.fna CanFam3.1/CanFam3.1   
+bowtie2-build CanFam3.1/CanFam3.1.fna CanFam3.1/CanFam3.1   
 (The bowtie2 index files are in .bt2 format)   
 ##TopHat   
+TopHat  
+-r/--mate-inner-dist: the length of insert  
+--mate-std-dev: deviation of inserted  
+-G/--GTF: annotation file (GTF/GFF3)  
+--library-type: illumina is unstranded 
     $ tophat -p 32 -G GCF_000002285.3_CanFam3.1_genomic.gff -o ../thout bowtie2index \ bigsby1_I23_GAGTGG_R1_combined.fastq.gz,\
 bigsby2_I25_ACTGAT_R1_combined.fastq.gz,\
 bigsby3_I27_ATTCCT_R1_combined.fastq.gz,\
