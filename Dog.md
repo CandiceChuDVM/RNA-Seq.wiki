@@ -1,1 +1,0 @@
-Put into background: nohup `your commands` &  
