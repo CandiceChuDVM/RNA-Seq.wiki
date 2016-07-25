@@ -22,7 +22,10 @@ annotation: `canFam.gtf`
 ## Hisat2-2.0.3-beta  
 Official website: https://ccb.jhu.edu/software/hisat2/index.shtml  
       `$ mkdir hisat2`  
-### Job file    
+## Create a job file to build index with ensembl fasta file     
+`vim com.hisat2.job`  
+### Editing the job file  
+The followings are the content of your job file:  
 #####################################################################  
 BSUB -J com.hisat2.job  
 BSUB -L /bin/bash  
@@ -32,15 +35,14 @@ BSUB -n 20
 BSUB -M 2700  
 BSUB -R "rusage[mem=2700]"  
 BSUB -R "span[ptile=20]]"  
-BSUB -u candicechu@tamu.edu  
+BSUB -u "your email"
 BSUB -B -N  
-DATADIR=/scratch/user/candicechu/dog/fastq  
-WORKDIR=/scratch/user/candicechu/dog/hisat2  
-HST2IDX=/scratch/user/candicechu/dog/hisat2_index/canFam3  
-ANNOT=/scratch/user/candicechu/dog/hisat2_index/canFam3.gtf  
-GENOME=/scratch/user/candicechu/dog/hisat2_index/canFam3.fa  
-#hisat2-build -p 20 $GENOME /scratch/user/candicechu/dog/hisat2_index/canFam3  
-### Build index with ensembl fasta file  
+DATADIR=/scratch/user/YourNetID/fastq  
+WORKDIR=/scratch/user/YourNetID/hisat2  
+HST2IDX=/scratch/user/YourNetID/hisat2_index/canFam3  
+ANNOT=/scratch/user/YourNetID/hisat2_index/canFam3.gtf  
+GENOME=/scratch/user/YourNetID/hisat2_index/canFam3.fa  
+hisat2-build -p 20 $GENOME /scratch/user/YourNetID/hisat2_index/canFam3  
       $ hisat2-build -p 20 $GENOME /scratch/user/candicechu/dog/hisat2_index/canFam3  
 ### Create splicesites.txt  
       $ python /scratch/user/candicechu/dog/hisat2-2.0.3-beta/hisat2_extract_splice_sites.py $ANNOT > /scratch/user/candicechu/dog/hisat2/splicesites.txt   
