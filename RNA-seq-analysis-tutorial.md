@@ -3,7 +3,7 @@ I will guide you through the process of RNA-seq analysis.
 ![RNA-seq analysis flow chart](https://s32.postimg.org/z6d5ztxx1/Screen_Shot_2016_07_13_at_4_36_14_PM.png)
 # (1) Log in the super computer  
 For mac user, open "terminal" then type "ssh yourNetID@ada.tamu.edu".  
-For Windows user, please download PuTTY (http://www.putty.nl/ download.html). Put "yourNetID@ada.tamu.edu" in the "host name" and choose "ssh" as your "conneciton type" then hit "load".  
+For Windows user, please download PuTTY (http://www.putty.nl/download.html). Put "yourNetID@ada.tamu.edu" in the "host name" and choose "ssh" as your "conneciton type" then hit "open".  
 Once you enter the terminal, please go to your scratch folder by typing `cd ../../scratch/user/yourNetID`  
 Now you can either create a new folder by typeing `mkdir TheFolderNameYouWant`.  
 For basic Linux/UNIX operation, please refer to the handout provided by TAMU HPCR: https://sc.tamu.edu/register/classlist.php  
