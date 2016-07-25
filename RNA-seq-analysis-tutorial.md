@@ -9,6 +9,8 @@ Now you can either create a new folder by typeing `mkdir TheFolderNameYouWant`.
 For basic Linux/UNIX operation, please refer to the handout provided by TAMU HPCR: https://sc.tamu.edu/register/classlist.php  
 # (2) Download .fastq files and genome files  
 ## Download the reads (.fastq)
+## Unzip the reads  
+`tar -xvf "read filename"`  
 The download link has been provided in the email.  
 ## Download the annotation (.gtf) and genome (.fa) from ensembl
 annotation: `wget ftp://ftp.ensembl.org/pub/current_gtf/canis_familiaris/`   
@@ -20,6 +22,24 @@ annotation: `canFam.gtf`
 ## Hisat2-2.0.3-beta  
 Official website: https://ccb.jhu.edu/software/hisat2/index.shtml  
       `$ mkdir hisat2`  
+### Job file    
+#####################################################################  
+#BSUB -J com.hisat2.job  
+#BSUB -L /bin/bash  
+#BSUB -W 24:00   
+#BSUB -o com.hisat2.%J  
+#BSUB -n 20  
+#BSUB -M 2700  
+#BSUB -R "rusage[mem=2700]"  
+#BSUB -R "span[ptile=20]]"  
+#BSUB -u candicechu@tamu.edu  
+#BSUB -B -N  
+DATADIR=/scratch/user/candicechu/dog/fastq  
+WORKDIR=/scratch/user/candicechu/dog/hisat2  
+HST2IDX=/scratch/user/candicechu/dog/hisat2_index/canFam3  
+ANNOT=/scratch/user/candicechu/dog/hisat2_index/canFam3.gtf  
+GENOME=/scratch/user/candicechu/dog/hisat2_index/canFam3.fa  
+#hisat2-build -p 20 $GENOME /scratch/user/candicechu/dog/hisat2_index/canFam3  
 ### Build index with ensembl fasta file  
       $ hisat2-build -p 20 $GENOME /scratch/user/candicechu/dog/hisat2_index/canFam3  
 ### Create splicesites.txt  
