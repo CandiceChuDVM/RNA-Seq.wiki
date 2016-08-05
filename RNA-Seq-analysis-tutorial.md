@@ -9,16 +9,24 @@ Now you can either create a new folder by typeing `mkdir TheFolderNameYouWant`.
 For basic Linux/UNIX operation, please refer to the handout provided by TAMU HPCR: https://sc.tamu.edu/register/classlist.php  
 # (2) Download .fastq files and genome files  
 ## Download the reads (.fastq)
+Enter the folder that you want to store fastq files  
+Download your data from the sequencing facility page, go all the way down to Retrieve data to copy the actual link. It would be somting like wget https://download.txgen.tamu.edu/*.tar     
+
 ## Unzip the reads  
 `tar -xvf "read filename"`  
 The download link has been provided in the email.  
 ## Download the annotation (.gtf) and genome (.fa) from ensembl
+Google "ensembl dog genome"  
+FTP download  
+
 annotation: `wget ftp://ftp.ensembl.org/pub/current_gtf/canis_familiaris/`   
 genome: `wget ftp://ftp.ensembl.org/pub/current_fasta/canis_familiaris/dna/Canis_familiaris.CanFam3.1.dna.toplevel.fa.gz`   
 ## Rename genome and annotation files    
 genome: `canFam3.fa`   
 annotation: `canFam.gtf`   
 # (2) Mapping/Alignment
+## module spider `name of the software`  
+## module load `version of the software`  e.g. `module load hisat2/2.0.4-intel-2015B`  
 ## Hisat2-2.0.3-beta  
 Official website: https://ccb.jhu.edu/software/hisat2/index.shtml  
       `$ mkdir hisat2`  
@@ -60,7 +68,7 @@ hisat2-build -p 20 $GENOME /scratch/user/YourNetID/hisat2_index/canFam3
 # (5) Samtools-1.2  
 The SAM output of each HISAT2 run must converted to BAM and sorted using samtools  
        `$ samtools view -S -u $HSDIR/t1.rapid.czar/align.sam -o $HSDIR/t1.rapid.czar/align.bam`   
-       `$ samtools sort -n -@ 20 -m 2G $HSDIR/t1.rapid.czar/align.bam $HSDIR/t1.rapid.czar/aligns.namesorted`   
+       `$ samtools sort -n -@ 20 -m 2G $HSDIR/t1.rapid.czar/align.bam -o $HSDIR/t1.rapid.czar/aligns.namesorted.bam`   
 # (4) Get raw read counts  
 ## HTseq-0.6.1  
 Offical website: http://www-huber.embl.de/users/anders/HTSeq/doc/overview.html  
