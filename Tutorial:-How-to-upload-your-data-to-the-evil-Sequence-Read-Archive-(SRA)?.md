@@ -84,7 +84,7 @@ Then hit `Save Active Sheet` because you only need `SRA_metadata` but not other 
 Step 4 Files: If your files are small, click on `I will upload all the files now via HTTP/Aspera` and start to upload your files. If you are like me, my file is over 10GB, then you need to `preload` the files. At this point, you will have click on the purple `Sequence Read Archive (SRA)` to go back to [the front page of Sequence Read Archive (SRA)](https://submit.ncbi.nlm.nih.gov/subs/sra/):
 ![](https://s1.postimg.org/y22ru41dr/Screen_Shot_2017_03_10_at_11_55_38_AM.png)
 
-My files are stored on supercomputer and I am not going to download them to local computer then upload them through FTP. It's a waste of time. So I am going to directy upload them through command line in my supercomputer. On the front page, click on `command line upload` and ask for preload folder. Once you have a preload folder, your frount page will look like this: 
+My files are stored on supercomputer and I am not going to download them to local computer then upload them through FTP. It's a waste of time. So I am going to directy upload them through command line in my supercomputer. On the front page, click on `command line upload` and ask for preload folder. Once you have a preload folder, your front page will look like this: 
 ![](https://s2.postimg.org/6o6qyrjux/Screen_Shot_2017_03_10_at_12_04_26_PM.png)
  
 Click on `Aspera command line upload`, you will see the following instructions:   
