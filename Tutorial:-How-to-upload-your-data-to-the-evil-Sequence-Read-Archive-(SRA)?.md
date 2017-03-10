@@ -26,8 +26,9 @@ If you look closely, I know you probably won't, but if you look closely, you wil
 I am not lying to you. It's written here:
 ![](https://s28.postimg.org/f6hpu3gfx/Screen_Shot_2017_03_10_at_10_11_38_AM.png).  
 
-However, if you are naive enough to follow their rule, then you are wrong. You will be stuck at a later step FOREVER, just like what happened to me. Since you are completing both `BioProject` and `BioSample` submissions at the same time as you are submitting `SRA`, it is NATURAL that you will not have `sample_name` and `biosample_accession` to put into the later `SRA_metadata`. However, the system will keep warning you that `neither sample_name nor biosample_accession are set`.   
-![](https://storiesofsandeept.files.wordpress.com/2016/06/119790_story__chain.jpg)
+However, if you are naive enough to follow their rule, then you are wrong. You will be stuck at a `Step 3 SRA metadata` FOREVER, just like what happened to me. Since you are completing both `BioProject` and `BioSample` submissions at the same time as you are submitting `SRA`, it is NATURAL that you will not have `sample_name` and `biosample_accession` to put into the later `SRA_metadata`. However, the system will keep warning you that `neither sample_name nor biosample_accession are set` and will not allow you to proceed to the next step in the SRA submission portal.     
+![](https://storiesofsandeept.files.wordpress.com/2016/06/119790_story__chain.jpg)  
+
 So, ignore the tempting sentence and let's start from `BioProject` as the following instructions:  
 ![](https://s23.postimg.org/5w5k3d10b/Screen_Shot_2017_03_10_at_10_15_57_AM.png)
 
@@ -51,19 +52,28 @@ Step 2 Sample Type: Mine is "Model organism or animal sample". Scroll down to th
 Step 3 Attributes: Now you are asked to type in every teeny-tiny detail of your sample.
 Step 4 Title and Comments
 Step 5 Overview
-Once you hit `submit`, you can go back to `BioProject` by clicking on `Submission Portal` on the upper left corner:
+Shortly after you hit `submit`, you will receive your `sample_name` in the form of SAMN# in your email or you can check it later on the BioSample submission portal.  
+Now, you can go back to `BioProject` by clicking on `Submission Portal` on the upper left corner:
 ![](https://s17.postimg.org/qcz8pehan/Screen_Shot_2017_03_10_at_11_10_13_AM.png)
 Then, select `BioProject`:
 ![](https://s14.postimg.org/r7lmp1tgh/Screen_Shot_2017_03_10_at_11_12_26_AM.png)
 
 ## BioProject submission portal - part 2/2  
 Step 6 Publication: Link any existed publication. If not, go to next step.  
-Step 7 Overview: If everything looks great, hit `submit`.  
+Step 7 Overview: If everything looks great, hit `submit`.  Again, you will receive your `biosample_accession` in the form of PRJNA# in your email or you can check it later on the BioProject submission portal.  
 
 ## SRA submission portal
 Hooray! Now we have both `biosample_accession(PRJNA#)` and `sample_name(SAMN#)`. Let's get down to the business.  
 Go to [SRA submission portal](https://submit.ncbi.nlm.nih.gov/subs/sra/).
 Hit `New submission`.
 Step 1 Submitter: yadi yadi yada.
-Step 2 General Information: 
+Step 2 General Information: Now you already have BioProject, remember to put the project number in the `Existing BioProject` area. 
+Step 3 SRA metadata: FINALLY, we got to the point where I was stuck previously. Now you need to put every library prep in it. I suggest to download the spreadsheet, fill it out, then save as `Tab Delimited Text (.txt)` later. Click `Download Excel spreadsheet`: 
+![](https://s9.postimg.org/96d3lp0wv/Screen_Shot_2017_03_10_at_11_32_21_AM.png)
+In the spreadsheet, there are detailed explanations for every column. 
+Of notice, if you are dealing with paired-end reads, please put paired reads in the same row but use `filename` and `filename2` to separate out two files. The `filename` needs to be exactly the same (including file extension) as the sequence files that you are going to upload later, e.g. `t1.control_1_I23_GAGTGG_R1_combined.fastq.gz`.   
+Once you've finished it, stay on the same sheet then click `save as`. Set `File Format` as `Tab Delimited Text (.txt)`:
+![](https://s22.postimg.org/mgc3pn86p/Screen_Shot_2017_03_10_at_11_48_51_AM.png)
+Then hit `Save Active Sheet` because you only need `SRA_metadata` but not other sheets such as `Contact Info and Instructions` and `Library and Platform Terms`.
 
+ 
