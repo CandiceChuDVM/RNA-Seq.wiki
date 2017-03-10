@@ -20,7 +20,9 @@ Google "NCBI SRA", this is what you'll find:
 
 Once you click on "how to submit", you will be lead to [SRA Submission Quick Start](https://www.ncbi.nlm.nih.gov/sra/docs/submit/)
 
-If you look closely, I know you probably won't, but if you look closely, you will notice this line **"You can complete both your BioProject as well as BioSample submissions within SRA wizard in Submission Portal."** I am not lying to you. It's written here:
+If you look closely, I know you probably won't, but if you look closely, you will notice this line:
+> You can complete both your BioProject as well as BioSample submissions within SRA wizard in Submission Portal. 
+I am not lying to you. It's written here:
 ![](https://s28.postimg.org/f6hpu3gfx/Screen_Shot_2017_03_10_at_10_11_38_AM.png).  
 
 However, if you are naive enough to follow their rule, then you are wrong. You will be stuck at a later step FOREVER, just like what happened to me. So, ignore the tempting sentence and start from `BioProject` as the following instructions:  
