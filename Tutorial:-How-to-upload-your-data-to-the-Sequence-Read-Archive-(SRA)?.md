@@ -30,7 +30,17 @@ I am not lying to you. It's written here:
 However, if you are naive enough to follow their rule, then you are wrong. You will be stuck at a `Step 3 SRA metadata` FOREVER, just like what happened to me. Since you are completing both `BioProject` and `BioSample` submissions at the same time as you are submitting `SRA`, it is NATURAL that you will not have `sample_name` and `biosample_accession` to put into the later `SRA_metadata`. However, the system will keep warning you that `neither sample_name nor biosample_accession are set` and will not allow you to proceed to the next step in the SRA submission portal.     
 ![](https://storiesofsandeept.files.wordpress.com/2016/06/119790_story__chain.jpg)    
 
-So, ignore the tempting sentence and let's start from `BioProject` as the following instructions:  
+
+## Updated on June 27, 2018 - Solution 1 (suggested by the SRA team)
+
+1. You should leave the BioProject column blank and the other column asks for the sample_name, not the accession number. 
+2. You should enter in the name of each sample you gave them in the BioSample attributes spreadsheet - they should match exactly.
+
+I have not had the chance to upload my second dataset...will verified Solution 1 later. 
+
+## Solution 2 (Upload data seperately)
+
+Let's start with `BioProject` as the following instructions:  
 ![](https://s23.postimg.org/5w5k3d10b/Screen_Shot_2017_03_10_at_10_15_57_AM.png)  
 
 ## BioProject submission portal - part 1/2  
